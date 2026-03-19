@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<section class="content-card">
+    <h2>Registration Details</h2>
+    <p><strong>Registration ID:</strong> {{ record.registration_id }}</p>
+    <p><strong>Submitted At:</strong> {{ record.submitted_at }}</p>
+    <p><strong>Team Name:</strong> {{ record.team_name }}</p>
+    <p><strong>Team Size:</strong> {{ record.team_size }}</p>
+    <p><strong>Category:</strong> {{ record.category }}</p>
+    <p><strong>Leader Name:</strong> {{ record.leader_name }}</p>
+    <p><strong>Leader Email:</strong> {{ record.leader_email }}</p>
+    <p><strong>Leader Phone:</strong> {{ record.leader_phone }}</p>
+    <p><strong>College:</strong> {{ record.college }}</p>
+    <p><strong>Department:</strong> {{ record.department }}</p>
+    <p><strong>Year:</strong> {{ record.year }}</p>
+    <p><strong>Member 2:</strong> {{ record.member2_name }} | {{ record.member2_email }} | {{ record.member2_phone }}</p>
+    <p><strong>Member 3:</strong> {{ record.member3_name }} | {{ record.member3_email }} | {{ record.member3_phone }}</p>
+    <p><strong>Member 4:</strong> {{ record.member4_name }} | {{ record.member4_email }} | {{ record.member4_phone }}</p>
+    <p><strong>Amount Paid:</strong> ₹{{ record.amount_paid }}</p>
+    <p><strong>Expected Fee:</strong> ₹{{ record.expected_fee }}</p>
+    <p><strong>Transaction ID:</strong> {{ record.transaction_id }}</p>
+    <p><strong>Payment Status:</strong> {{ record.payment_status }}</p>
+    <p><strong>Approval Status:</strong> {{ record.approval_status }}</p>
+    <p><strong>Remarks:</strong> {{ record.remarks }}</p>
+
+    <a href="{{ url_for('admin_dashboard') }}" class="btn primary-btn">Back to Dashboard</a>
+</section>
+{% endblock %}

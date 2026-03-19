@@ -1,0 +1,61 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<section class="dashboard-section">
+    <div class="dashboard-header">
+        <h2>Admin Dashboard</h2>
+        <div>
+            <a href="{{ url_for('download_excel') }}" class="btn secondary-btn">Download Excel</a>
+            <a href="{{ url_for('logout') }}" class="btn danger-btn">Logout</a>
+        </div>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">Total Registrations<br><strong>{{ stats.total }}</strong></div>
+        <div class="stat-card">Approved Teams<br><strong>{{ stats.approved }}</strong></div>
+        <div class="stat-card">Rejected Teams<br><strong>{{ stats.rejected }}</strong></div>
+        <div class="stat-card">Pending Approvals<br><strong>{{ stats.pending }}</strong></div>
+        <div class="stat-card">Verified Payments<br><strong>{{ stats.verified }}</strong></div>
+        <div class="stat-card">Total Amount Collected<br><strong>₹{{ stats.total_amount }}</strong></div>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Reg ID</th>
+                    <th>Team Name</th>
+                    <th>Leader</th>
+                    <th>College</th>
+                    <th>Team Size</th>
+                    <th>Paid</th>
+                    <th>Transaction ID</th>
+                    <th>Payment Status</th>
+                    <th>Approval Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in records %}
+                <tr>
+                    <td>{{ row.registration_id }}</td>
+                    <td>{{ row.team_name }}</td>
+                    <td>{{ row.leader_name }}</td>
+                    <td>{{ row.college }}</td>
+                    <td>{{ row.team_size }}</td>
+                    <td>₹{{ row.amount_paid }}</td>
+                    <td>{{ row.transaction_id }}</td>
+                    <td>{{ row.payment_status }}</td>
+                    <td>{{ row.approval_status }}</td>
+                    <td>
+                        <a href="{{ url_for('view_registration', registration_id=row.registration_id) }}">View</a> |
+                        <a href="{{ url_for('approve_registration', registration_id=row.registration_id) }}">Approve</a> |
+                        <a href="{{ url_for('reject_registration', registration_id=row.registration_id) }}">Reject</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

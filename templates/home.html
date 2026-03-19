@@ -1,0 +1,82 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-box">
+        <h2>Welcome to 24-Hour Hackverse 1.0</h2>
+        <p>A 24-hour coding hackathon designed for students to innovate using AI-assisted tools and real-world problem solving.</p>
+        <div class="hero-buttons">
+            <a class="btn primary-btn" href="{{ url_for('registration') }}">Register Now</a>
+            <a class="btn secondary-btn" href="{{ url_for('admin_login') }}">Admin Login</a>
+        </div>
+    </div>
+</section>
+
+<section id="about" class="content-card">
+    <h3>About the Hackathon</h3>
+    <p>
+        The 24-Hour Hackverse 1.0 Hackathon is a high-energy innovation event where students collaborate in teams,
+        build practical solutions, and use modern AI tools for design, coding, and implementation. The event encourages
+        creativity, teamwork, rapid prototyping, and impactful problem solving.
+    </p>
+</section>
+
+<section class="grid-cards">
+    <div class="mini-card">24 Hours Non-stop Coding</div>
+    <div class="mini-card">AI Tool Assisted Development</div>
+    <div class="mini-card">Real-World Problem Solving</div>
+    <div class="mini-card">Team Participation</div>
+    <div class="mini-card">Industry Exposure</div>
+    <div class="mini-card">Cash Prizes</div>
+</section>
+
+<section id="dates" class="content-card">
+    <h3>Important Dates</h3>
+    <ul class="styled-list">
+        <li>Registration Opens: 20-03-2026</li>
+        <li>Registration Closes: 30-03-2026</li>
+        <li>Last Date for Fee Payment: 30-03-2026</li>
+        <li>Hackathon Starts: 01-04-2026</li>
+        <li>Hackathon Ends: 02-04-2026</li>
+        <li>Result Announcement: 02-04-2026</li>
+    </ul>
+</section>
+
+<section id="prizes" class="content-card">
+    <h3>Prize Pool</h3>
+    <div class="prize-grid">
+        <div class="prize-card">1st Prize<br><strong>₹25,000</strong></div>
+        <div class="prize-card">2nd Prize<br><strong>₹15,000</strong></div>
+        <div class="prize-card">3rd Prize<br><strong>₹10,000</strong></div>
+    </div>
+</section>
+
+<section class="fee-box">
+    <h3>Registration Fee</h3>
+    <p><strong>₹600 per team (2 members)</strong></p>
+    <p><strong>₹150 per extra member</strong></p>
+    <p>Maximum team size: 4 members</p>
+</section>
+
+<section id="rules" class="content-card">
+    <h3>Rules & Guidelines</h3>
+    <ul class="styled-list">
+        <li>Minimum 2 members and maximum 4 members per team.</li>
+        <li>Use of AI tools is allowed, but the final solution must be explainable by the team.</li>
+        <li>Plagiarism and copied projects are not allowed.</li>
+        <li>Teams must submit source code, presentation, and final demo.</li>
+        <li>Judging is based on innovation, impact, implementation, and presentation.</li>
+    </ul>
+</section>
+
+<section id="contact" class="content-card">
+    <h3>Contact Details</h3>
+    <p><strong>Organizing Department:</strong> Department of Computer Science & Engineering (Data Science)</p>
+    <p><strong>Venue:</strong> Vignan's Institute of Management & Technology for Women, Hyderabad</p>
+    <p><strong>Faculty Coordinator:</strong> Dr. C. Srinivasa Kumar</p>
+    <p><strong>Student Coordinator 1:</strong> Add Name Here</p>
+    <p><strong>Student Coordinator 2:</strong> Add Name Here</p>
+    <p><strong>Email:</strong> hackverse@vmtw.in</p>
+    <p><strong>Phone:</strong> +91-XXXXXXXXXX</p>
+</section>
+{% endblock %}

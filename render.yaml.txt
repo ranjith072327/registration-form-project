@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: registration-form-app
+    name: hackverse-registration
     env: python
     buildCommand: pip install -r requirements.txt
     startCommand: gunicorn app:app

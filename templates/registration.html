@@ -1,0 +1,108 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<section class="content-card">
+    <h2>Hackathon Registration Form</h2>
+    <form method="POST" class="reg-form">
+
+        <h3>Team Details</h3>
+        <label>Team Name *</label>
+        <input type="text" name="team_name" required>
+
+        <label>Team Size *</label>
+        <select name="team_size" id="team_size" onchange="toggleMembers(); calculateFee();" required>
+            <option value="2">2 Members</option>
+            <option value="3">3 Members</option>
+            <option value="4">4 Members</option>
+        </select>
+
+        <label>Hackathon Category / Problem Theme *</label>
+        <input type="text" name="category" required>
+
+        <div class="fee-display" id="feeDisplay">Expected Fee: ₹600</div>
+
+        <h3>Team Leader Details</h3>
+        <label>Leader Name *</label>
+        <input type="text" name="leader_name" required>
+
+        <label>Leader Email *</label>
+        <input type="email" name="leader_email" required>
+
+        <label>Leader Phone *</label>
+        <input type="text" name="leader_phone" required>
+
+        <label>College *</label>
+        <input type="text" name="college" required>
+
+        <label>Department *</label>
+        <input type="text" name="department" required>
+
+        <label>Year of Study *</label>
+        <input type="text" name="year" required>
+
+        <h3>Member 2 Details</h3>
+        <label>Member 2 Name *</label>
+        <input type="text" name="member2_name" required>
+
+        <label>Member 2 Email *</label>
+        <input type="email" name="member2_email" required>
+
+        <label>Member 2 Phone *</label>
+        <input type="text" name="member2_phone" required>
+
+        <div id="member3block" style="display:none;">
+            <h3>Member 3 Details</h3>
+            <label>Member 3 Name</label>
+            <input type="text" name="member3_name">
+
+            <label>Member 3 Email</label>
+            <input type="email" name="member3_email">
+
+            <label>Member 3 Phone</label>
+            <input type="text" name="member3_phone">
+        </div>
+
+        <div id="member4block" style="display:none;">
+            <h3>Member 4 Details</h3>
+            <label>Member 4 Name</label>
+            <input type="text" name="member4_name">
+
+            <label>Member 4 Email</label>
+            <input type="email" name="member4_email">
+
+            <label>Member 4 Phone</label>
+            <input type="text" name="member4_phone">
+        </div>
+
+        <h3>Payment Details</h3>
+        <label>Amount Paid *</label>
+        <input type="number" name="amount_paid" required>
+
+        <label>Transaction ID / UTR Number *</label>
+        <input type="text" name="transaction_id" required>
+
+        <button type="submit" class="btn primary-btn">Submit Registration</button>
+    </form>
+</section>
+
+<script>
+function calculateFee() {
+    let teamSize = document.getElementById("team_size").value;
+    let fee = 600;
+    if (teamSize === "3") fee = 750;
+    if (teamSize === "4") fee = 900;
+    document.getElementById("feeDisplay").innerText = "Expected Fee: ₹" + fee;
+}
+
+function toggleMembers() {
+    let teamSize = document.getElementById("team_size").value;
+    document.getElementById("member3block").style.display = (teamSize === "3" || teamSize === "4") ? "block" : "none";
+    document.getElementById("member4block").style.display = (teamSize === "4") ? "block" : "none";
+}
+
+window.onload = function() {
+    toggleMembers();
+    calculateFee();
+};
+</script>
+{% endblock %}
