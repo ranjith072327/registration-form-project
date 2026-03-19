@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Success</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #ecfdf5;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .box {
+            background: white;
+            max-width: 500px;
+            margin: auto;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #047857;
+        }
+
+        p {
+            font-size: 18px;
+            color: #374151;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+            background: #10b981;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        a:hover {
+            background: #059669;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>Registration Successful</h2>
+        <p>Thank you, <strong>{{ name }}</strong>. Your registration has been saved.</p>
+        <a href="/">Go Back</a>
+    </div>
+</body>
+</html>
