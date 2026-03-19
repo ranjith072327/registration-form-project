@@ -1,61 +1,113 @@
 {% extends "layout.html" %}
 
 {% block content %}
-<section class="dashboard-section">
-    <div class="dashboard-header">
-        <h2>Admin Dashboard</h2>
+<section class="admin-page">
+    <div class="admin-header glass">
         <div>
-            <a href="{{ url_for('download_excel') }}" class="btn secondary-btn">Download Excel</a>
-            <a href="{{ url_for('logout') }}" class="btn danger-btn">Logout</a>
+            <h2>Admin Dashboard</h2>
+            <p>Manage registrations, payments, questions, gallery, and site settings.</p>
+        </div>
+        <div class="admin-header-actions">
+            <a href="{{ url_for('admin_questions') }}" class="btn btn-secondary">Dynamic Questions</a>
+            <a href="{{ url_for('admin_gallery') }}" class="btn btn-secondary">Gallery</a>
+            <a href="{{ url_for('admin_settings') }}" class="btn btn-secondary">Settings</a>
+            <a href="{{ url_for('admin_export') }}" class="btn btn-primary">Download Excel</a>
+            <a href="{{ url_for('logout') }}" class="btn btn-danger">Logout</a>
         </div>
     </div>
 
     <div class="stats-grid">
-        <div class="stat-card">Total Registrations<br><strong>{{ stats.total }}</strong></div>
-        <div class="stat-card">Approved Teams<br><strong>{{ stats.approved }}</strong></div>
-        <div class="stat-card">Rejected Teams<br><strong>{{ stats.rejected }}</strong></div>
-        <div class="stat-card">Pending Approvals<br><strong>{{ stats.pending }}</strong></div>
-        <div class="stat-card">Verified Payments<br><strong>{{ stats.verified }}</strong></div>
-        <div class="stat-card">Total Amount Collected<br><strong>₹{{ stats.total_amount }}</strong></div>
+        <div class="stat-card glass tilt-card">
+            <span>Total Registrations</span>
+            <strong>{{ stats.total }}</strong>
+        </div>
+        <div class="stat-card glass tilt-card">
+            <span>Approved Teams</span>
+            <strong>{{ stats.approved }}</strong>
+        </div>
+        <div class="stat-card glass tilt-card">
+            <span>Rejected Teams</span>
+            <strong>{{ stats.rejected }}</strong>
+        </div>
+        <div class="stat-card glass tilt-card">
+            <span>Pending Approvals</span>
+            <strong>{{ stats.pending }}</strong>
+        </div>
+        <div class="stat-card glass tilt-card">
+            <span>Verified Payments</span>
+            <strong>{{ stats.verified }}</strong>
+        </div>
+        <div class="stat-card glass tilt-card">
+            <span>Total Amount</span>
+            <strong>₹{{ stats.total_amount }}</strong>
+        </div>
     </div>
 
-    <div class="table-wrap">
-        <table>
-            <thead>
-                <tr>
-                    <th>Reg ID</th>
-                    <th>Team Name</th>
-                    <th>Leader</th>
-                    <th>College</th>
-                    <th>Team Size</th>
-                    <th>Paid</th>
-                    <th>Transaction ID</th>
-                    <th>Payment Status</th>
-                    <th>Approval Status</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for row in records %}
-                <tr>
-                    <td>{{ row.registration_id }}</td>
-                    <td>{{ row.team_name }}</td>
-                    <td>{{ row.leader_name }}</td>
-                    <td>{{ row.college }}</td>
-                    <td>{{ row.team_size }}</td>
-                    <td>₹{{ row.amount_paid }}</td>
-                    <td>{{ row.transaction_id }}</td>
-                    <td>{{ row.payment_status }}</td>
-                    <td>{{ row.approval_status }}</td>
-                    <td>
-                        <a href="{{ url_for('view_registration', registration_id=row.registration_id) }}">View</a> |
-                        <a href="{{ url_for('approve_registration', registration_id=row.registration_id) }}">Approve</a> |
-                        <a href="{{ url_for('reject_registration', registration_id=row.registration_id) }}">Reject</a>
-                    </td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+    <div class="table-card glass">
+        <div class="table-card-head">
+            <h3>All Registrations</h3>
+        </div>
+
+        {% if registrations %}
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Reg ID</th>
+                        <th>Team Name</th>
+                        <th>Leader</th>
+                        <th>College</th>
+                        <th>Team Size</th>
+                        <th>Paid</th>
+                        <th>Transaction ID</th>
+                        <th>Screenshot</th>
+                        <th>Payment</th>
+                        <th>Approval</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in registrations %}
+                    <tr>
+                        <td>{{ row.registration_id }}</td>
+                        <td>{{ row.team_name }}</td>
+                        <td>{{ row.leader_name }}</td>
+                        <td>{{ row.college }}</td>
+                        <td>{{ row.team_size }}</td>
+                        <td>₹{{ row.amount_paid }}</td>
+                        <td>{{ row.transaction_id }}</td>
+                        <td>
+                            {% if row.payment_screenshot %}
+                                <a href="{{ url_for('serve_upload', folder='payments', filename=row.payment_screenshot.split('/')[-1]) }}" target="_blank">View</a>
+                            {% else %}
+                                N/A
+                            {% endif %}
+                        </td>
+                        <td>
+                            <span class="status-badge payment-{{ row.payment_status|lower }}">
+                                {{ row.payment_status }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="status-badge approval-{{ row.approval_status|lower }}">
+                                {{ row.approval_status }}
+                            </span>
+                        </td>
+                        <td>
+                            <div class="table-actions">
+                                <a href="{{ url_for('admin_view_registration', registration_id=row.registration_id) }}" class="mini-btn">View</a>
+                                <a href="{{ url_for('admin_approve', registration_id=row.registration_id) }}" class="mini-btn success">Approve</a>
+                                <a href="{{ url_for('admin_reject', registration_id=row.registration_id) }}" class="mini-btn danger">Reject</a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+            <div class="empty-box">No registrations found.</div>
+        {% endif %}
     </div>
 </section>
 {% endblock %}

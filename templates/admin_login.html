@@ -1,16 +1,24 @@
 {% extends "layout.html" %}
 
 {% block content %}
-<section class="login-box">
-    <h2>Admin Login</h2>
-    <form method="POST">
-        <label>Username</label>
-        <input type="text" name="username" required>
+<section class="admin-login-wrap">
+    <div class="admin-login-card glass tilt-card">
+        <h2>Admin Login</h2>
+        <p class="form-note">Login to manage registrations, questions, gallery, and site settings.</p>
 
-        <label>Password</label>
-        <input type="password" name="password" required>
+        <form method="POST" class="premium-form">
+            <label>Username *</label>
+            <input type="text" name="username" required>
 
-        <button type="submit" class="btn primary-btn">Login</button>
-    </form>
+            <label>Password *</label>
+            <input type="password" name="password" required>
+
+            <button type="submit" class="btn btn-primary btn-full">Login</button>
+        </form>
+
+        <div class="admin-login-note">
+            <strong>Default:</strong> admin / admin123
+        </div>
+    </div>
 </section>
 {% endblock %}

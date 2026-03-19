@@ -1,0 +1,94 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<section class="admin-page">
+    <div class="admin-header glass">
+        <div>
+            <h2>Dynamic Questions</h2>
+            <p>Add, disable, or remove extra questions from the student registration form.</p>
+        </div>
+        <div class="admin-header-actions">
+            <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary">Dashboard</a>
+        </div>
+    </div>
+
+    <div class="split-grid">
+        <div class="glass form-panel">
+            <h3>Add New Question</h3>
+            <form method="POST" class="premium-form">
+                <label>Question Label *</label>
+                <input type="text" name="question_label" required>
+
+                <label>Field Name *</label>
+                <input type="text" name="field_name" placeholder="example_field_name" required>
+
+                <label>Field Type *</label>
+                <select name="field_type" required>
+                    <option value="text">Text</option>
+                    <option value="textarea">Textarea</option>
+                    <option value="select">Dropdown</option>
+                </select>
+
+                <label>Options (comma separated, only for dropdown)</label>
+                <input type="text" name="options" placeholder="Option 1, Option 2, Option 3">
+
+                <label>Display Order</label>
+                <input type="number" name="display_order" value="0">
+
+                <label class="checkbox-label">
+                    <input type="checkbox" name="is_required">
+                    Mark as required
+                </label>
+
+                <button type="submit" class="btn btn-primary btn-full">Add Question</button>
+            </form>
+        </div>
+
+        <div class="glass table-panel">
+            <h3>Existing Questions</h3>
+
+            {% if questions %}
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Question</th>
+                            <th>Field Name</th>
+                            <th>Type</th>
+                            <th>Required</th>
+                            <th>Active</th>
+                            <th>Order</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for q in questions %}
+                        <tr>
+                            <td>{{ q.question_id }}</td>
+                            <td>{{ q.question_label }}</td>
+                            <td>{{ q.field_name }}</td>
+                            <td>{{ q.field_type }}</td>
+                            <td>{{ q.required }}</td>
+                            <td>{{ q.active }}</td>
+                            <td>{{ q.display_order }}</td>
+                            <td>
+                                <div class="table-actions">
+                                    <a href="{{ url_for('admin_toggle_question', question_id=q.question_id) }}" class="mini-btn">
+                                        {% if q.active == "Yes" %}Disable{% else %}Enable{% endif %}
+                                    </a>
+                                    <a href="{{ url_for('admin_delete_question', question_id=q.question_id) }}" class="mini-btn danger">Delete</a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+                <div class="empty-box">No custom questions found.</div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

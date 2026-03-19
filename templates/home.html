@@ -1,82 +1,176 @@
 {% extends "layout.html" %}
 
 {% block content %}
-<section class="hero">
-    <div class="hero-box">
-        <h2>Welcome to 24-Hour Hackverse 1.0</h2>
-        <p>A 24-hour coding hackathon designed for students to innovate using AI-assisted tools and real-world problem solving.</p>
-        <div class="hero-buttons">
-            <a class="btn primary-btn" href="{{ url_for('registration') }}">Register Now</a>
-            <a class="btn secondary-btn" href="{{ url_for('admin_login') }}">Admin Login</a>
+<section class="hero-section">
+    <div class="hero-card glass tilt-card">
+        <div class="hero-content">
+            <div class="badge">24 Hours • AI Coding • Innovation</div>
+            <h2>{{ site_settings.get('hackathon_title', '24-Hour HACKVERSE 1.0') }}</h2>
+            <p class="hero-sub">
+                {{ site_settings.get('hackathon_subtitle', 'Coding with AI Tools | Build • Innovate • Solve using AI') }}
+            </p>
+            <p class="hero-text">
+                Join a premium 24-hour hackathon experience where student teams design, build, and present impactful
+                solutions using coding skills, creativity, and AI-powered tools.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="{{ url_for('registration') }}" class="btn btn-primary">Register Now</a>
+                <a href="{{ url_for('admin_login') }}" class="btn btn-secondary">Admin Login</a>
+            </div>
+
+            <div class="hero-fee-box">
+                <div class="fee-item">
+                    <span>2 Members</span>
+                    <strong>₹600</strong>
+                </div>
+                <div class="fee-item">
+                    <span>3 Members</span>
+                    <strong>₹750</strong>
+                </div>
+                <div class="fee-item">
+                    <span>4 Members</span>
+                    <strong>₹900</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="floating-orb orb1"></div>
+            <div class="floating-orb orb2"></div>
+            <div class="floating-orb orb3"></div>
+            <div class="hero-3d-card">
+                <div class="inner-panel">
+                    <h3>Prize Pool</h3>
+                    <p>₹50,000+</p>
+                    <small>Build • Innovate • Solve</small>
+                </div>
+            </div>
         </div>
     </div>
 </section>
 
-<section id="about" class="content-card">
+<section id="about" class="section-card glass reveal">
     <h3>About the Hackathon</h3>
     <p>
-        The 24-Hour Hackverse 1.0 Hackathon is a high-energy innovation event where students collaborate in teams,
-        build practical solutions, and use modern AI tools for design, coding, and implementation. The event encourages
-        creativity, teamwork, rapid prototyping, and impactful problem solving.
+        The 24-Hour Hackverse 1.0 Hackathon is designed to encourage innovation, rapid prototyping, team collaboration,
+        and practical problem-solving. Participants will build software-based solutions within 24 hours and present their
+        working ideas to judges. AI tools may be used for ideation, coding assistance, debugging, documentation, and solution design.
     </p>
 </section>
 
-<section class="grid-cards">
-    <div class="mini-card">24 Hours Non-stop Coding</div>
-    <div class="mini-card">AI Tool Assisted Development</div>
-    <div class="mini-card">Real-World Problem Solving</div>
-    <div class="mini-card">Team Participation</div>
-    <div class="mini-card">Industry Exposure</div>
-    <div class="mini-card">Cash Prizes</div>
+<section class="highlights-grid">
+    <div class="mini-feature glass tilt-card">24 Hours Non-stop Coding</div>
+    <div class="mini-feature glass tilt-card">AI Tool Assisted Development</div>
+    <div class="mini-feature glass tilt-card">Real-World Problem Solving</div>
+    <div class="mini-feature glass tilt-card">Team Collaboration</div>
+    <div class="mini-feature glass tilt-card">Industry Exposure</div>
+    <div class="mini-feature glass tilt-card">Cash Prizes & Recognition</div>
 </section>
 
-<section id="dates" class="content-card">
+<section id="dates" class="section-card glass reveal">
     <h3>Important Dates</h3>
-    <ul class="styled-list">
-        <li>Registration Opens: 20-03-2026</li>
-        <li>Registration Closes: 30-03-2026</li>
-        <li>Last Date for Fee Payment: 30-03-2026</li>
-        <li>Hackathon Starts: 01-04-2026</li>
-        <li>Hackathon Ends: 02-04-2026</li>
-        <li>Result Announcement: 02-04-2026</li>
-    </ul>
-</section>
-
-<section id="prizes" class="content-card">
-    <h3>Prize Pool</h3>
-    <div class="prize-grid">
-        <div class="prize-card">1st Prize<br><strong>₹25,000</strong></div>
-        <div class="prize-card">2nd Prize<br><strong>₹15,000</strong></div>
-        <div class="prize-card">3rd Prize<br><strong>₹10,000</strong></div>
+    <div class="timeline">
+        <div class="timeline-item">
+            <span class="timeline-date">20-03-2026</span>
+            <div class="timeline-content">Registration Opens</div>
+        </div>
+        <div class="timeline-item">
+            <span class="timeline-date">30-03-2026</span>
+            <div class="timeline-content">Registration Closes</div>
+        </div>
+        <div class="timeline-item">
+            <span class="timeline-date">30-03-2026</span>
+            <div class="timeline-content">Last Date for Fee Payment</div>
+        </div>
+        <div class="timeline-item">
+            <span class="timeline-date">01-04-2026</span>
+            <div class="timeline-content">Hackathon Starts</div>
+        </div>
+        <div class="timeline-item">
+            <span class="timeline-date">02-04-2026</span>
+            <div class="timeline-content">Hackathon Ends & Result Announcement</div>
+        </div>
     </div>
 </section>
 
-<section class="fee-box">
-    <h3>Registration Fee</h3>
-    <p><strong>₹600 per team (2 members)</strong></p>
-    <p><strong>₹150 per extra member</strong></p>
-    <p>Maximum team size: 4 members</p>
+<section id="prizes" class="section-card glass reveal">
+    <h3>Prizes</h3>
+    <div class="prizes-grid">
+        <div class="prize-card gold tilt-card">
+            <h4>1st Prize</h4>
+            <p>₹25,000</p>
+        </div>
+        <div class="prize-card silver tilt-card">
+            <h4>2nd Prize</h4>
+            <p>₹15,000</p>
+        </div>
+        <div class="prize-card bronze tilt-card">
+            <h4>3rd Prize</h4>
+            <p>₹10,000</p>
+        </div>
+    </div>
 </section>
 
-<section id="rules" class="content-card">
+<section class="section-card glass reveal">
+    <h3>Registration Fee</h3>
+    <div class="fee-banner">
+        <strong>₹600 for 2 members</strong>
+        <span>+ ₹150 for each additional member</span>
+        <small>Maximum team size: 4 members</small>
+    </div>
+</section>
+
+<section id="rules" class="section-card glass reveal">
     <h3>Rules & Guidelines</h3>
-    <ul class="styled-list">
-        <li>Minimum 2 members and maximum 4 members per team.</li>
-        <li>Use of AI tools is allowed, but the final solution must be explainable by the team.</li>
-        <li>Plagiarism and copied projects are not allowed.</li>
-        <li>Teams must submit source code, presentation, and final demo.</li>
-        <li>Judging is based on innovation, impact, implementation, and presentation.</li>
+    <ul class="rules-list">
+        <li>Each team must have a minimum of 2 members and a maximum of 4 members.</li>
+        <li>Use of AI tools is allowed, but the team must be able to explain the final solution clearly.</li>
+        <li>Copied, plagiarized, or pre-built solutions are not allowed.</li>
+        <li>Teams must submit their working prototype, code, and final presentation.</li>
+        <li>Judging criteria include innovation, feasibility, technical implementation, impact, and presentation.</li>
     </ul>
 </section>
 
-<section id="contact" class="content-card">
+<section id="gallery" class="section-card glass reveal">
+    <h3>Gallery / Event Highlights</h3>
+    {% if gallery_items %}
+        <div class="gallery-grid">
+            {% for item in gallery_items %}
+                <div class="gallery-card tilt-card">
+                    <img src="{{ url_for('serve_upload', folder='gallery', filename=item.image_path.split('/')[-1]) }}" alt="{{ item.title or 'Gallery Image' }}">
+                    <div class="gallery-info">
+                        <h4>{{ item.title or 'Event Highlight' }}</h4>
+                        <p>{{ item.uploaded_at }}</p>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-box">No gallery images uploaded yet.</div>
+    {% endif %}
+</section>
+
+<section id="contact" class="section-card glass reveal">
     <h3>Contact Details</h3>
-    <p><strong>Organizing Department:</strong> Department of Computer Science & Engineering (Data Science)</p>
-    <p><strong>Venue:</strong> Vignan's Institute of Management & Technology for Women, Hyderabad</p>
-    <p><strong>Faculty Coordinator:</strong> Dr. C. Srinivasa Kumar</p>
-    <p><strong>Student Coordinator 1:</strong> Add Name Here</p>
-    <p><strong>Student Coordinator 2:</strong> Add Name Here</p>
-    <p><strong>Email:</strong> hackverse@vmtw.in</p>
-    <p><strong>Phone:</strong> +91-XXXXXXXXXX</p>
+    <div class="contact-grid">
+        <div class="contact-box">
+            <h4>Faculty Coordinator</h4>
+            <p>{{ site_settings.get('faculty_coordinator', 'Dr. C. Srinivasa Kumar') }}</p>
+        </div>
+        <div class="contact-box">
+            <h4>Student Coordinator 1</h4>
+            <p>{{ site_settings.get('student_coordinator_1', 'Student Coordinator 1') }}</p>
+        </div>
+        <div class="contact-box">
+            <h4>Student Coordinator 2</h4>
+            <p>{{ site_settings.get('student_coordinator_2', 'Student Coordinator 2') }}</p>
+        </div>
+        <div class="contact-box">
+            <h4>Email / Phone</h4>
+            <p>{{ site_settings.get('contact_email', 'hackverse@vmtw.in') }}</p>
+            <p>{{ site_settings.get('contact_phone', '+91-XXXXXXXXXX') }}</p>
+        </div>
+    </div>
 </section>
 {% endblock %}

@@ -1,0 +1,51 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<section class="admin-page">
+    <div class="admin-header glass">
+        <div>
+            <h2>Gallery Management</h2>
+            <p>Upload event posters, screenshots, and highlight images for the website gallery.</p>
+        </div>
+        <div class="admin-header-actions">
+            <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary">Dashboard</a>
+        </div>
+    </div>
+
+    <div class="split-grid">
+        <div class="glass form-panel">
+            <h3>Add Gallery Image</h3>
+            <form method="POST" enctype="multipart/form-data" class="premium-form">
+                <label>Image Title</label>
+                <input type="text" name="title">
+
+                <label>Gallery Image *</label>
+                <input type="file" name="gallery_image" accept=".png,.jpg,.jpeg,.webp" required>
+
+                <button type="submit" class="btn btn-primary btn-full">Upload Image</button>
+            </form>
+        </div>
+
+        <div class="glass table-panel">
+            <h3>Uploaded Gallery Items</h3>
+
+            {% if gallery_items %}
+            <div class="gallery-grid admin-gallery-grid">
+                {% for item in gallery_items %}
+                <div class="gallery-card tilt-card">
+                    <img src="{{ url_for('serve_upload', folder='gallery', filename=item.image_path.split('/')[-1]) }}" alt="{{ item.title or 'Gallery Image' }}">
+                    <div class="gallery-info">
+                        <h4>{{ item.title or 'Untitled' }}</h4>
+                        <p>{{ item.uploaded_at }}</p>
+                        <a href="{{ url_for('admin_gallery_delete', image_id=item.image_id) }}" class="mini-btn danger">Delete</a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+                <div class="empty-box">No gallery items uploaded yet.</div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

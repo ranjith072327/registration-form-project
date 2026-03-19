@@ -1,108 +1,158 @@
 {% extends "layout.html" %}
 
 {% block content %}
-<section class="content-card">
-    <h2>Hackathon Registration Form</h2>
-    <form method="POST" class="reg-form">
+<section class="form-page-wrap">
+    <div class="form-card glass reveal">
+        <h2>Student Registration Form</h2>
+        <p class="form-note">
+            Register your team for the 24-Hour Hackathon. Upload payment screenshot and fill all required details carefully.
+        </p>
 
-        <h3>Team Details</h3>
-        <label>Team Name *</label>
-        <input type="text" name="team_name" required>
+        <form method="POST" enctype="multipart/form-data" class="premium-form">
+            <div class="form-section">
+                <h3>Team Details</h3>
 
-        <label>Team Size *</label>
-        <select name="team_size" id="team_size" onchange="toggleMembers(); calculateFee();" required>
-            <option value="2">2 Members</option>
-            <option value="3">3 Members</option>
-            <option value="4">4 Members</option>
-        </select>
+                <label>Team Name *</label>
+                <input type="text" name="team_name" required>
 
-        <label>Hackathon Category / Problem Theme *</label>
-        <input type="text" name="category" required>
+                <label>Team Size *</label>
+                <select name="team_size" id="team_size" onchange="toggleMembers(); calculateFee();" required>
+                    <option value="2">2 Members</option>
+                    <option value="3">3 Members</option>
+                    <option value="4">4 Members</option>
+                </select>
 
-        <div class="fee-display" id="feeDisplay">Expected Fee: ₹600</div>
+                <label>Hackathon Category / Problem Theme *</label>
+                <input type="text" name="category" required>
 
-        <h3>Team Leader Details</h3>
-        <label>Leader Name *</label>
-        <input type="text" name="leader_name" required>
+                <div class="fee-display-box" id="feeDisplay">
+                    Expected Fee: ₹600
+                </div>
+            </div>
 
-        <label>Leader Email *</label>
-        <input type="email" name="leader_email" required>
+            <div class="form-section">
+                <h3>Team Leader Details</h3>
 
-        <label>Leader Phone *</label>
-        <input type="text" name="leader_phone" required>
+                <label>Leader Name *</label>
+                <input type="text" name="leader_name" required>
 
-        <label>College *</label>
-        <input type="text" name="college" required>
+                <label>Leader Email *</label>
+                <input type="email" name="leader_email" required>
 
-        <label>Department *</label>
-        <input type="text" name="department" required>
+                <label>Leader Phone *</label>
+                <input type="text" name="leader_phone" required>
 
-        <label>Year of Study *</label>
-        <input type="text" name="year" required>
+                <label>College *</label>
+                <input type="text" name="college" required>
 
-        <h3>Member 2 Details</h3>
-        <label>Member 2 Name *</label>
-        <input type="text" name="member2_name" required>
+                <label>Department *</label>
+                <input type="text" name="department" required>
 
-        <label>Member 2 Email *</label>
-        <input type="email" name="member2_email" required>
+                <label>Year of Study *</label>
+                <input type="text" name="year_of_study" required>
+            </div>
 
-        <label>Member 2 Phone *</label>
-        <input type="text" name="member2_phone" required>
+            <div class="form-section">
+                <h3>Member 2 Details</h3>
 
-        <div id="member3block" style="display:none;">
-            <h3>Member 3 Details</h3>
-            <label>Member 3 Name</label>
-            <input type="text" name="member3_name">
+                <label>Member 2 Name *</label>
+                <input type="text" name="member2_name" required>
 
-            <label>Member 3 Email</label>
-            <input type="email" name="member3_email">
+                <label>Member 2 Email *</label>
+                <input type="email" name="member2_email" required>
 
-            <label>Member 3 Phone</label>
-            <input type="text" name="member3_phone">
-        </div>
+                <label>Member 2 Phone *</label>
+                <input type="text" name="member2_phone" required>
+            </div>
 
-        <div id="member4block" style="display:none;">
-            <h3>Member 4 Details</h3>
-            <label>Member 4 Name</label>
-            <input type="text" name="member4_name">
+            <div class="form-section member-block" id="member3block" style="display:none;">
+                <h3>Member 3 Details</h3>
 
-            <label>Member 4 Email</label>
-            <input type="email" name="member4_email">
+                <label>Member 3 Name</label>
+                <input type="text" name="member3_name">
 
-            <label>Member 4 Phone</label>
-            <input type="text" name="member4_phone">
-        </div>
+                <label>Member 3 Email</label>
+                <input type="email" name="member3_email">
 
-        <h3>Payment Details</h3>
-        <label>Amount Paid *</label>
-        <input type="number" name="amount_paid" required>
+                <label>Member 3 Phone</label>
+                <input type="text" name="member3_phone">
+            </div>
 
-        <label>Transaction ID / UTR Number *</label>
-        <input type="text" name="transaction_id" required>
+            <div class="form-section member-block" id="member4block" style="display:none;">
+                <h3>Member 4 Details</h3>
 
-        <button type="submit" class="btn primary-btn">Submit Registration</button>
-    </form>
+                <label>Member 4 Name</label>
+                <input type="text" name="member4_name">
+
+                <label>Member 4 Email</label>
+                <input type="email" name="member4_email">
+
+                <label>Member 4 Phone</label>
+                <input type="text" name="member4_phone">
+            </div>
+
+            {% if custom_questions %}
+            <div class="form-section">
+                <h3>Additional Questions</h3>
+
+                {% for q in custom_questions %}
+                    <label>
+                        {{ q.question_label }}
+                        {% if q.required == "Yes" %}*{% endif %}
+                    </label>
+
+                    {% if q.field_type == "text" %}
+                        <input type="text" name="{{ q.field_name }}" {% if q.required == "Yes" %}required{% endif %}>
+
+                    {% elif q.field_type == "textarea" %}
+                        <textarea name="{{ q.field_name }}" rows="4" {% if q.required == "Yes" %}required{% endif %}></textarea>
+
+                    {% elif q.field_type == "select" %}
+                        <select name="{{ q.field_name }}" {% if q.required == "Yes" %}required{% endif %}>
+                            <option value="">Select an option</option>
+                            {% for option in q.options.split(",") %}
+                                <option value="{{ option.strip() }}">{{ option.strip() }}</option>
+                            {% endfor %}
+                        </select>
+
+                    {% else %}
+                        <input type="text" name="{{ q.field_name }}" {% if q.required == "Yes" %}required{% endif %}>
+                    {% endif %}
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <div class="form-section">
+                <h3>Payment Details</h3>
+
+                <label>Amount Paid *</label>
+                <input type="number" name="amount_paid" required>
+
+                <label>Transaction ID / UTR Number *</label>
+                <input type="text" name="transaction_id" required>
+
+                <label>Payment Mode *</label>
+                <select name="payment_mode" required>
+                    <option value="">Select Payment Mode</option>
+                    <option value="UPI">UPI</option>
+                    <option value="Bank Transfer">Bank Transfer</option>
+                    <option value="PhonePe">PhonePe</option>
+                    <option value="Google Pay">Google Pay</option>
+                    <option value="Paytm">Paytm</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <label>Payment Screenshot *</label>
+                <input type="file" name="payment_screenshot" accept=".png,.jpg,.jpeg,.webp" required>
+
+                <label class="checkbox-label">
+                    <input type="checkbox" name="declaration" value="Yes" required>
+                    I confirm that all details entered are correct and I agree to the hackathon rules.
+                </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Submit Registration</button>
+        </form>
+    </div>
 </section>
-
-<script>
-function calculateFee() {
-    let teamSize = document.getElementById("team_size").value;
-    let fee = 600;
-    if (teamSize === "3") fee = 750;
-    if (teamSize === "4") fee = 900;
-    document.getElementById("feeDisplay").innerText = "Expected Fee: ₹" + fee;
-}
-
-function toggleMembers() {
-    let teamSize = document.getElementById("team_size").value;
-    document.getElementById("member3block").style.display = (teamSize === "3" || teamSize === "4") ? "block" : "none";
-    document.getElementById("member4block").style.display = (teamSize === "4") ? "block" : "none";
-}
-
-window.onload = function() {
-    toggleMembers();
-    calculateFee();
-};
-</script>
 {% endblock %}

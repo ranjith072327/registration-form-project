@@ -3,45 +3,82 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hackverse 1.0</title>
+    <title>{{ site_settings.get('hackathon_title', 'Hackverse 1.0') }}</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script defer src="{{ url_for('static', filename='script.js') }}"></script>
 </head>
 <body>
-    <header class="top-header">
-        <div class="brand-wrap">
-            <div class="brand-text">
-                <h1>24-Hour HACKVERSE 1.0</h1>
-                <p>Coding with AI Tools | Build • Innovate • Solve using AI</p>
-                <p class="college-line">Vignan's Institute of Management & Technology for Women</p>
+    <div class="animated-bg">
+        <span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <header class="site-header glass">
+        <div class="header-logo left-logo">
+            {% if site_settings.get('college_logo') %}
+                <img src="{{ url_for('serve_upload', folder='logos', filename=site_settings.get('college_logo').split('/')[-1]) }}" alt="College Logo">
+            {% else %}
+                <div class="logo-placeholder">College Logo</div>
+            {% endif %}
+        </div>
+
+        <div class="header-center">
+            <h1>{{ site_settings.get('college_name', "VIGNAN'S INSTITUTE OF MANAGEMENT AND TECHNOLOGY FOR WOMEN") }}</h1>
+            <p>{{ site_settings.get('college_subtitle', 'An Autonomous Institution, Approved by AICTE and Affiliated to JNTUH') }}</p>
+            <p>{{ site_settings.get('college_address', 'Kondapur (V), Hyderabad, Medchal Dist - 501301') }}</p>
+            <div class="hackathon-strip">
+                <h2>{{ site_settings.get('hackathon_title', '24-Hour HACKVERSE 1.0') }}</h2>
+                <p>{{ site_settings.get('hackathon_subtitle', 'Coding with AI Tools | Build • Innovate • Solve using AI') }}</p>
             </div>
+        </div>
+
+        <div class="header-logo right-logo">
+            {% if site_settings.get('partner_logo') %}
+                <img src="{{ url_for('serve_upload', folder='logos', filename=site_settings.get('partner_logo').split('/')[-1]) }}" alt="Partner Logo">
+            {% else %}
+                <div class="logo-placeholder">Partner Logo</div>
+            {% endif %}
         </div>
     </header>
 
-    <nav class="navbar">
-        <a href="{{ url_for('home') }}">Home</a>
-        <a href="{{ url_for('home') }}#about">About</a>
-        <a href="{{ url_for('home') }}#dates">Important Dates</a>
-        <a href="{{ url_for('registration') }}">Registration</a>
-        <a href="{{ url_for('home') }}#rules">Rules</a>
-        <a href="{{ url_for('home') }}#prizes">Prizes</a>
-        <a href="{{ url_for('home') }}#contact">Contact</a>
-        <a href="{{ url_for('admin_login') }}">Admin</a>
+    <nav class="navbar glass">
+        <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+        <div class="nav-links" id="navLinks">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('home') }}#about">About</a>
+            <a href="{{ url_for('home') }}#dates">Important Dates</a>
+            <a href="{{ url_for('registration') }}">Registration</a>
+            <a href="{{ url_for('home') }}#rules">Rules</a>
+            <a href="{{ url_for('home') }}#prizes">Prizes</a>
+            <a href="{{ url_for('home') }}#gallery">Gallery</a>
+            <a href="{{ url_for('home') }}#contact">Contact</a>
+            <a href="{{ url_for('admin_login') }}">Admin</a>
+        </div>
     </nav>
 
-    <main class="page-container">
+    <main class="container">
         {% with messages = get_flashed_messages() %}
             {% if messages %}
-                {% for message in messages %}
-                    <div class="flash-msg">{{ message }}</div>
-                {% endfor %}
+                <div class="flash-stack">
+                    {% for message in messages %}
+                        <div class="flash-message">{{ message }}</div>
+                    {% endfor %}
+                </div>
             {% endif %}
         {% endwith %}
 
         {% block content %}{% endblock %}
     </main>
 
-    <footer class="footer">
-        <p>© 2026 Hackverse 1.0 | Department of CSE (Data Science) | VMTW</p>
+    <footer class="site-footer glass">
+        <div>
+            <strong>{{ site_settings.get('hackathon_title', 'Hackverse 1.0') }}</strong>
+        </div>
+        <div>
+            {{ site_settings.get('college_name', "VIGNAN'S INSTITUTE OF MANAGEMENT AND TECHNOLOGY FOR WOMEN") }}
+        </div>
+        <div>
+            Contact: {{ site_settings.get('contact_email', 'hackverse@vmtw.in') }} | {{ site_settings.get('contact_phone', '+91-XXXXXXXXXX') }}
+        </div>
     </footer>
 </body>
 </html>

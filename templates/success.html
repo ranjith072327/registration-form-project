@@ -1,11 +1,21 @@
 {% extends "layout.html" %}
 
 {% block content %}
-<section class="success-box">
-    <h2>Registration Successful</h2>
-    <p>Your team has been registered successfully.</p>
-    <p><strong>Registration ID:</strong> {{ reg_id }}</p>
-    <p><strong>Team Name:</strong> {{ team_name }}</p>
-    <a href="{{ url_for('home') }}" class="btn primary-btn">Back to Home</a>
+<section class="success-section">
+    <div class="success-card glass tilt-card">
+        <div class="success-icon">✓</div>
+        <h2>Registration Successful</h2>
+        <p>Your team has been registered successfully for the 24-Hour Hackathon.</p>
+
+        <div class="success-info">
+            <div><strong>Registration ID:</strong> {{ registration_id }}</div>
+            <div><strong>Team Name:</strong> {{ team_name }}</div>
+        </div>
+
+        <div class="success-actions">
+            <a href="{{ url_for('home') }}" class="btn btn-secondary">Back to Home</a>
+            <a href="{{ url_for('registration') }}" class="btn btn-primary">Register Another Team</a>
+        </div>
+    </div>
 </section>
 {% endblock %}

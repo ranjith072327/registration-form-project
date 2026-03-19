@@ -1,29 +1,72 @@
 {% extends "layout.html" %}
 
 {% block content %}
-<section class="content-card">
-    <h2>Registration Details</h2>
-    <p><strong>Registration ID:</strong> {{ record.registration_id }}</p>
-    <p><strong>Submitted At:</strong> {{ record.submitted_at }}</p>
-    <p><strong>Team Name:</strong> {{ record.team_name }}</p>
-    <p><strong>Team Size:</strong> {{ record.team_size }}</p>
-    <p><strong>Category:</strong> {{ record.category }}</p>
-    <p><strong>Leader Name:</strong> {{ record.leader_name }}</p>
-    <p><strong>Leader Email:</strong> {{ record.leader_email }}</p>
-    <p><strong>Leader Phone:</strong> {{ record.leader_phone }}</p>
-    <p><strong>College:</strong> {{ record.college }}</p>
-    <p><strong>Department:</strong> {{ record.department }}</p>
-    <p><strong>Year:</strong> {{ record.year }}</p>
-    <p><strong>Member 2:</strong> {{ record.member2_name }} | {{ record.member2_email }} | {{ record.member2_phone }}</p>
-    <p><strong>Member 3:</strong> {{ record.member3_name }} | {{ record.member3_email }} | {{ record.member3_phone }}</p>
-    <p><strong>Member 4:</strong> {{ record.member4_name }} | {{ record.member4_email }} | {{ record.member4_phone }}</p>
-    <p><strong>Amount Paid:</strong> ₹{{ record.amount_paid }}</p>
-    <p><strong>Expected Fee:</strong> ₹{{ record.expected_fee }}</p>
-    <p><strong>Transaction ID:</strong> {{ record.transaction_id }}</p>
-    <p><strong>Payment Status:</strong> {{ record.payment_status }}</p>
-    <p><strong>Approval Status:</strong> {{ record.approval_status }}</p>
-    <p><strong>Remarks:</strong> {{ record.remarks }}</p>
+<section class="admin-page">
+    <div class="detail-card glass">
+        <div class="detail-head">
+            <h2>Registration Details</h2>
+            <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+        </div>
 
-    <a href="{{ url_for('admin_dashboard') }}" class="btn primary-btn">Back to Dashboard</a>
+        <div class="detail-grid">
+            <div><strong>Registration ID:</strong> {{ registration.registration_id }}</div>
+            <div><strong>Submitted At:</strong> {{ registration.submitted_at }}</div>
+            <div><strong>Team Name:</strong> {{ registration.team_name }}</div>
+            <div><strong>Team Size:</strong> {{ registration.team_size }}</div>
+            <div><strong>Category:</strong> {{ registration.category }}</div>
+            <div><strong>Leader Name:</strong> {{ registration.leader_name }}</div>
+            <div><strong>Leader Email:</strong> {{ registration.leader_email }}</div>
+            <div><strong>Leader Phone:</strong> {{ registration.leader_phone }}</div>
+            <div><strong>College:</strong> {{ registration.college }}</div>
+            <div><strong>Department:</strong> {{ registration.department }}</div>
+            <div><strong>Year of Study:</strong> {{ registration.year_of_study }}</div>
+            <div><strong>Member 2 Name:</strong> {{ registration.member2_name }}</div>
+            <div><strong>Member 2 Email:</strong> {{ registration.member2_email }}</div>
+            <div><strong>Member 2 Phone:</strong> {{ registration.member2_phone }}</div>
+            <div><strong>Member 3 Name:</strong> {{ registration.member3_name or '-' }}</div>
+            <div><strong>Member 3 Email:</strong> {{ registration.member3_email or '-' }}</div>
+            <div><strong>Member 3 Phone:</strong> {{ registration.member3_phone or '-' }}</div>
+            <div><strong>Member 4 Name:</strong> {{ registration.member4_name or '-' }}</div>
+            <div><strong>Member 4 Email:</strong> {{ registration.member4_email or '-' }}</div>
+            <div><strong>Member 4 Phone:</strong> {{ registration.member4_phone or '-' }}</div>
+            <div><strong>Amount Paid:</strong> ₹{{ registration.amount_paid }}</div>
+            <div><strong>Expected Fee:</strong> ₹{{ registration.expected_fee }}</div>
+            <div><strong>Transaction ID:</strong> {{ registration.transaction_id }}</div>
+            <div><strong>Payment Mode:</strong> {{ registration.payment_mode }}</div>
+            <div><strong>Payment Status:</strong> {{ registration.payment_status }}</div>
+            <div><strong>Approval Status:</strong> {{ registration.approval_status }}</div>
+            <div><strong>Remarks:</strong> {{ registration.remarks or '-' }}</div>
+        </div>
+
+        <div class="payment-preview-box">
+            <h3>Payment Screenshot</h3>
+            {% if registration.payment_screenshot %}
+                <a href="{{ url_for('serve_upload', folder='payments', filename=registration.payment_screenshot.split('/')[-1]) }}" target="_blank">
+                    <img class="payment-preview-img" src="{{ url_for('serve_upload', folder='payments', filename=registration.payment_screenshot.split('/')[-1]) }}" alt="Payment Screenshot">
+                </a>
+            {% else %}
+                <p>No payment screenshot uploaded.</p>
+            {% endif %}
+        </div>
+
+        {% if questions %}
+        <div class="custom-answers-box">
+            <h3>Additional Question Answers</h3>
+            <div class="detail-grid">
+                {% for q in questions %}
+                    <div>
+                        <strong>{{ q.question_label }}:</strong>
+                        {{ custom_answers.get(q.field_name, '-') }}
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="detail-actions">
+            <a href="{{ url_for('admin_approve', registration_id=registration.registration_id) }}" class="btn btn-primary">Approve</a>
+            <a href="{{ url_for('admin_reject', registration_id=registration.registration_id) }}" class="btn btn-danger">Reject</a>
+        </div>
+    </div>
 </section>
 {% endblock %}
